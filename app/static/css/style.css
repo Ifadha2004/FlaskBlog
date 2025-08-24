@@ -1,0 +1,670 @@
+/* ---------------------General Styles------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'League Spartan', sans-serif;
+}
+
+body
+{
+    /* background: linear-gradient(180deg, #4b967a, #114347); */
+    background: linear-gradient(130deg, #114347, #4b967a);
+    /* background: radial-gradient(circle at 50% 50%, #4b967a, #399ca4); */
+}
+/* ---------------------HEAD------------------------ */
+.head-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #4B967A;
+    /* background-color: transparent; */
+    background-size: cover;
+    padding: 25px 0;
+    color: white;
+    border-bottom: solid 0px;
+    border-color: #114347;
+    /* box-shadow: 0 0 10px #4b967a, 0 0 25px #4b967a; */
+}
+
+.head-container h1 {
+    margin-top: 0px;
+    font-size: 2.5em;
+    text-align: left;
+    background-color: transparent;
+    text-shadow: 5px 4px 4px rgba(0, 0, 0, 0.7);
+}
+
+.head-container p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: white;
+    margin-top: 0.5rem;
+    background-color: transparent;
+}
+
+/* -------------Post Upload Form---------------- */
+.Post-upload-form {
+    display: flex;
+    width: 60%;
+    align-content: center;
+    flex-direction: column;
+    border-style: solid;
+    border-color: #4B967A;
+    border-width: 2.5px;
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 4rem;
+    margin-left: 15rem;
+    margin-bottom: 5rem;
+    justify-content: center;
+    padding: 2%;
+    background-color: transparent;   
+}
+
+.Post-upload-form h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    /* background-color: white; */
+}
+
+.Post-upload-form input[type="text"],
+.Post-upload-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+    /* background-color: white; */
+}
+
+.Post-upload-form input[type="text"]:focus,
+.Post-upload-form textarea:focus {
+    border-color: #4B967A;
+    box-shadow: 0 0 5px rgba(92, 184, 92, 0.8);
+    outline: none;
+    /* background-color: white; */
+}
+
+.Post-upload-form input[type="submit"] {
+    background-color: #4B967A;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'League Spartan', sans-serif;
+    transition: background-color 0.3s ease;
+}
+
+.Post-upload-form input[type="submit"]:hover {
+    background-color: #114347;
+}
+
+.Post-upload-form input[type="file"]
+{
+    width: 100%;
+    padding: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+    /* background-color: white; */
+}
+
+/* Style the container */
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f8f8f8;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Change border color on focus */
+select:focus {
+    border-color: #4B967A;
+    box-shadow: 0 0 5px rgba(92, 184, 92, 0.8);
+}
+
+/* Style individual options */
+select option {
+    /* padding: 10px; */
+    background-color: #fff;
+    color: #333;
+}
+
+/* Style for the side panel */
+.side-panel {
+    height: 100%; /* Full-height */
+    width: 0; /* Initially hidden */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Stay on top */
+    top: 0;
+    left: 0;
+    background-color: #333; /* Dark background */
+    overflow-x: hidden; /* Disable horizontal scroll */
+    transition: 0.3s; /* Smooth transition */
+    padding-top: 60px; /* Padding for top content */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Makes the content expand to fill the space */
+}
+
+.side-panel a:hover {
+    color: #4b967a;
+    text-shadow: 0 0 2px #114349, 0 0 2px #114347;
+}
+
+/* User profile section inside side panel */
+.user-profile {
+    color: white;
+    padding: 20px;
+}
+
+.username
+{
+    color: #4B967A;
+}
+
+/* Logout link at the bottom of the side panel */
+.logout-container {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.logout-link {
+    font-size: 25px;
+    color: #818181;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logout-link:hover {
+    color: #f1f1f1;
+}
+
+
+.category{
+    text-align: left;
+}
+
+.category-link
+{
+    font-size: 20px;
+    font-weight:700;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+    margin-bottom: 10px;
+    margin-left: 1.5rem;
+}
+
+/* Style for menu button */
+#menu-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    height: 30px; /* Adjust height */
+    width: 30px;  /* Adjust width */
+    position: absolute;
+    top: 20px;    /* Adjust the distance from the top */
+    left: 20px;   /* Adjust the distance from the left */
+}
+
+/* Style for the menu icon */
+.menu-icon img {
+    width: 100%;  /* Ensure the image fits within the button */
+    height: auto;
+    background-color: transparent;
+}
+
+/* ---------------------------------Post-Lists--------------------------- */
+.post-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    margin-bottom: 2rem;
+    background-color: transparent;
+}
+
+/* Post card container styling for uniform size */
+.post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: solid;
+    border-radius: 10px;
+    border-color: #4B967A;
+    box-shadow: 0 4px 5px #114347;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #e5ebeb;
+    transition: transform 0.3s ease;
+    width: 23rem;  /* Fixed width */
+    height: 450px; /* Fixed height for uniform size */
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+}
+
+.post-card img {
+    display: block;
+    margin: 4px auto;
+    width: 90%;
+    height: 200px;  /* Consistent height for all images */
+    object-fit: cover; /* Ensures the image is cropped if necessary, keeping aspect ratio */
+    border-radius: 7px;
+}
+
+.post-card h3 {
+    font-family: 'League Spartan', sans-serif;
+    color: #114347;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    text-align: center;  /* Centers the title horizontally */
+    min-height: 3rem;  /* Ensures uniform space for the title */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.post-preview {
+    font-family: 'Montserrat', sans-serif;
+    text-align: justify;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-top: 10px;
+    flex-grow: 1; /* Ensures the content takes up available space */
+}
+
+/* Button and icon container to align at the bottom */
+.post-card .bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    right: 20px;
+}
+
+/* Read More button styling */
+.read-more-btn {
+    background-color: transparent;
+    border: none;
+    color: #4B967A;
+    font-size: 0.8rem;
+    font-weight: 540;
+    cursor: pointer;
+}
+
+.read-more-btn:hover {
+    color: #184132;
+}
+
+/* Edit and Delete icon container */
+.post-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-icon,
+.delete-icon {
+    background-color: transparent;
+    border: none;
+}
+
+.edit-icon img,
+.delete-icon img {
+    width: 20px;
+    height: 20px;
+}
+
+.post-card h3 {
+    font-family: 'League Spartan', sans-serif;
+    color: #114347;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.post-preview p {
+    font-family: 'Montserrat', sans-serif;
+    color: #666;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.post-card small {
+    font-family: 'Montserrat', sans-serif;
+    color: #999;
+    font-size: 0.75rem;  /* Slightly larger for better readability */
+    text-align: left;  /* Aligns text to the left */
+    margin-top: 10px;  /* Adds space above the small tag */
+    display: block;  /* Ensures it occupies a full line */
+    line-height: 1.2rem;  /* Makes the text easier to read */
+    position: absolute;  /* To position it towards the bottom */
+    bottom: 60px;  /* Adjusts the distance from the bottom */
+    left: 20px;  /* Consistent alignment with padding */
+    right: 20px; /* Ensures alignment on both sides */
+}
+
+/* 2 cards per row for medium content */
+.post-card.medium-content {
+    flex: 1 1 calc(50% - 20px); /* 2 cards per row */
+    max-width: calc(50% - 20px);
+}
+
+/* 1 card per row for long content */
+.post-card.long-content {
+    flex: 1 1 100%; /* 1 card per row */
+    max-width: 100%;
+}
+
+/* Ensure responsiveness */
+@media (max-width: 1024px) 
+{
+    .post-card 
+    {
+        flex: 1 1 calc(50% - 20px); /* Default to 2 cards per row */
+        max-width: calc(50% - 20px);
+    }
+    .post-card.long-content 
+    {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* Ensure responsiveness */
+@media (min-width: 769px) {
+
+    .post-list 
+    {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly; /* Changed to space-evenly to center content */
+        margin-top: 20px;
+        margin-left: 2rem;
+        margin-right: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .post-card.medium-content 
+    {
+        flex: 1 1 calc(50% - 20px); /* 2 cards per row */
+        max-width: calc(50% - 20px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Center the card when only one medium-size card is displayed */
+    .post-list:only-child .post-card.medium-content 
+    {
+        max-width: 60%; /* Adjust this value to control the width of the centered card */
+        flex: 0 1 60%; /* Ensure the card doesn't stretch the entire width */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) 
+{
+    .post-card 
+    {
+        flex: 1 1 100%; /* 1 card per row on small screens */
+        max-width: 100%;
+    }
+}
+
+/*-------------------------EDIT POST CARD-------------------------------------*/
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); /* Background with transparency */
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: white;
+    margin: auto; /* Center the modal horizontally */
+    padding: 20px;
+    border-radius: 10px;
+    width: 60%; /* Adjust width to match the form's design */
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); */
+    border-color: #4B967A;
+    animation-name: modalFade;
+    animation-duration: 0.4s;
+    position: relative; /* Ensures proper alignment */
+    top: 50%;
+    transform: translateY(-50%); /* Center vertically */
+    z-index: 1000;
+    border-style: solid;
+    border-color: #4B967A;
+    border-width: 2.5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Animation */
+@keyframes modalFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Close Button */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-body {
+    max-height: 400px;
+    overflow-y: auto; /* Enable scrolling if content exceeds this height */
+    text-align: justify;
+    line-height: 1.5rem;
+}
+
+/* Modal Header */
+.modal-header h3 {
+    font-size: 1.5rem;
+    color: #4B967A;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-body p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Modal Body */
+.modal-body label {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.modal-body input[type="text"]
+{
+    width: 100%;
+    padding: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    /* font-size: 1rem; */
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.modal-body textarea {
+    width: 100%;
+    height: 8rem;
+    padding: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    /* font-size: 1rem; */
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.modal-body input[type="text"]:focus,
+.modal-body textarea:focus {
+    border-color: #4B967A;
+    box-shadow: 0 0 5px rgba(92, 184, 92, 0.8);
+    outline: none;
+    /* background-color: white; */
+}
+
+/* Modal Footer */
+.modal-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.modal-save {
+    background-color: #4B967A;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'League Spartan', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-save:hover {
+    background-color: #3b7c64;
+}
+
+.modal-cancel {
+    background-color: #d9534f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'League Spartan', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+}
+
+.modal-cancel:hover {
+    background-color: #c9302c;
+}
+
+.modal-close-btn {
+    background-color: #4B967A;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'League Spartan', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-close-btn:hover {
+    background-color: #114347;
+}
+
+.modal small {
+    position: absolute;
+    /* bottom: 10px; */
+    left: 20px;
+    /* top: 8px; */
+    font-family: 'Montserrat', sans-serif;
+    color: #999;
+    font-size: 0.650rem;
+    display: block;
+    margin-top: 1rem;
+}
+
+/* Preview Modal Specific Styling */
+.modal-preview p {
+    font-size: 1rem;
+    color: #444;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 2rem;
+}
+
+.modal-preview .modal-content {
+    width: 70%; /* Wider for preview */
+    padding: 30px;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .modal-content {
+        width: 80%;
+    }
+    
+    .modal-preview .modal-content {
+        width: 90%;
+    }
+}
+
+/* Image preview inside the modal */
+.post-image-preview {
+    height: auto; /* Keep aspect ratio */
+    margin-bottom: 10px;
+    display: block;
+    margin: 10px auto;
+    width: 65%;
+    height: auto;  /* Fixed height for the image */
+    object-fit: cover; /* Ensures images are properly fitted */
+    border-radius: 7px;
+}

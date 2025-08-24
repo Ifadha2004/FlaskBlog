@@ -1,0 +1,13 @@
+Email - ifi@example.com
+password - adminpassword
+
+
+Email - FifJay@gmail.com
+password - FifiJay@2004
+
+Email - Inni@gmail.com
+Password - innibot@2002
+
+
+sarainfi@gmail.com
+sarainfi

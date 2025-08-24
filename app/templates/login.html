@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>User Login</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/Login.css') }}">
+</head>
+
+<body>
+
+    <section class="head-container">
+        <div class="Logo">
+            <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo">
+        </div>
+
+        <h1>Flask Blog</h1>
+        <p>Blogs by.ifi</p>
+    </section>
+
+    <section class="Login-form">
+        <div class="Login">
+            <h1>Login</h1>
+            <form method="POST" id="loginForm">
+                {{ form.hidden_tag() }}
+                <p>
+                    {{ form.email.label }}<br>
+                    {{ form.email(size=32) }}<br>
+                    <span id="emailError" class="error-message"></span>
+                    {% for error in form.email.errors %}
+                        <span class="error-message">{{ error }}</span><br>
+                    {% endfor %}
+                </p>
+                <p>
+                    {{ form.password.label }}<br>
+                    {{ form.password(size=32) }}<br>
+                    <span id="passwordError" class="error-message"></span>
+                    {% for error in form.password.errors %}
+                        <span class="error-message">{{ error }}</span><br>
+                    {% endfor %}
+                </p>
+                <div class="remember-me-container">
+                    <p>{{ form.remember() }} {{ form.remember.label }}</p>
+                    <p>{{ form.submit() }}</p>  <!-- Align login button to the right -->
+                </div>
+
+                <p>Don't Have an Account? <a href="{{ url_for('main.register') }}">Register here</a></p>
+            </form>
+        </div>
+    </section> 
+</body>
+</html>

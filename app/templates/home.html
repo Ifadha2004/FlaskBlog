@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fifi's Blog Application</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <section class="head-container">
+        <h1>Flask Blog</h1>
+        <p>Blogs by.ifi</p>
+        <div class="menu-icon">
+            <button id="menu-button">
+                <img src="{{ url_for('static', filename='img/3lines.png') }}" alt="Menu">
+            </button>
+        </div>
+    </section>
+
+    <!-- Side Panel -->
+    <div id="side-panel" class="side-panel">
+        <section class="user-profile">
+            <h1>Welcome, <span class="username"> {{ current_user.username }} </span></h1>
+        </section>
+
+        <div class="categories">
+            <a href="{{ url_for('main.category_posts', category='Technology') }}" class="category-link">Technology</a>
+            <a href="{{ url_for('main.category_posts', category='Health') }}" class="category-link">Health</a>
+            <a href="{{ url_for('main.category_posts', category='Lifestyle') }}" class="category-link">Lifestyle</a>
+            <a href="{{ url_for('main.category_posts', category='Education') }}" class="category-link">Education</a>
+            <a href="{{ url_for('main.category_posts', category='Finance') }}" class="category-link">Finance</a>
+            <a href="{{ url_for('main.category_posts', category='Others') }}" class="category-link">Others</a>
+        </div>
+
+        <div class="logout-container">
+            <a href="{{ url_for('main.logout') }}" class="logout-link">Logout</a>
+        </div>
+    </div>
+
+    <section class="flash-message">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        {% for category, message in messages %}
+                            Swal.fire({
+                                title: "{{ category | capitalize }}",
+                                text: "{{ message }}",
+                                icon: "{{ category }}"
+                            });
+                        {% endfor %}
+                    });
+                </script>
+            {% endif %}
+        {% endwith %}
+    </section>    
+
+    <section class="Post-upload-form">
+        <form method="POST" action="{{ url_for('main.new_post') }}" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div>
+                <h3>{{ form.title.label }}</h3>
+                {{ form.title(size=32, placeholder='Enter title of your blog post') }}
+            </div>
+            <div>
+                <h3>{{ form.content.label }}</h3>
+                {{ form.content(rows=5, placeholder='Write your blog content here') }}
+            </div>
+            <!-- Author field removed as the author is assigned automatically -->
+            <div>
+                <h3>{{ form.category.label }}</h3>
+                {{ form.category(class_="form-control", placeholder='Select Your Blog Category') }}
+            </div>
+            <div>
+                <h3>{{ form.image.label }}</h3>
+                {{ form.image() }}
+            </div>
+            <div>
+                {{ form.submit() }}
+            </div>
+        </form>
+    </section>
+
+    <section class="post-list">
+        {% for post in posts %}
+        <div class="post-card" id="post-{{ post.id }}">
+            <h3>{{ post.title }}</h3>
+            <!-- <p><strong>Category: </strong>{{ post.category }}</p> -->
+    
+            <!-- Post image -->
+            {% if post.image_file %}
+                <img src="{{ url_for('static', filename='post_images/' + post.image_file) }}" alt="Post Image">
+            {% else %}
+                <img src="{{ url_for('static', filename='default_image.jpg') }}" alt="Default Image">
+            {% endif %}
+    
+            <p class="post-preview">{{ post.content[:100] }}...</p>
+            <small><em>Written by {{ post.author }}, on: {{ post.date_posted.strftime('%B %d, %Y') }}</em></small>
+    
+            <!-- Bottom section for Read More, Edit, Delete -->
+            <div class="bottom-section">
+                <div class="read-more">
+                    <button class="read-more-btn" onclick="openPreviewModal({{ post.id }})">Read More</button>
+                </div>
+                <div class="post-icons">
+                    <a href="javascript:void(0);" class="edit-icon" onclick="openModal({{ post.id }})">
+                        <img src="{{ url_for('static', filename='img/edit.png') }}" alt="Edit">
+                    </a>
+                    <form method="POST" action="{{ url_for('main.delete_post', post_id=post.id) }}" style="display: inline;">
+                        <button type="submit" class="delete-icon" style="background:none; border:none; padding:0;" onclick="return confirm('Are you sure you want to delete this post?');">
+                            <img src="{{ url_for('static', filename='img/trash.png') }}" alt="Delete">
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Preview Post Modal -->
+        <div id="previewModal-{{ post.id }}" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closePreviewModal({{ post.id }})">&times;</span>
+                <div class="modal-header">
+                    <h3>{{ post.title }}</h3>
+                </div>
+                <div class="modal-body">
+                    <img src="{{ url_for('static', filename='post_images/' + post.image_file) }}" alt="Post Image" class="post-image-preview">
+                    <p>{{ post.content.replace('\n', '<br>') | safe }}</p>
+                </div>
+                <small><em>Written by {{ post.author }}, on: {{ post.date_posted.strftime('%B %d, %Y') }}</em></small>
+                <!-- <p><strong>Category: </strong>{{ post.category }}</p> -->
+
+                <div class="modal-footer">
+                    <button type="button" class="modal-close-btn" onclick="closePreviewModal({{ post.id }})">Close</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>    
+
+    <!-- Edit Post Modal -->
+    {% for post in posts %}
+    <div id="editModal-{{ post.id }}" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal({{ post.id }})">&times;</span>
+            <form action="{{ url_for('main.edit_post', post_id=post.id) }}" method="POST" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h3>Edit Post</h3>
+                </div>
+                <div class="modal-body">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" value="{{ post.title }}" required>
+
+                    <label for="content">Content</label>
+                    <textarea id="content" name="content" required>{{ post.content }}</textarea>
+
+                    <!-- Author field removed as it is assigned automatically and not editable -->
+
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="Technology" {% if post.category == 'Technology' %}selected{% endif %}>Technology</option>
+                        <option value="Health" {% if post.category == 'Health' %}selected{% endif %}>Health</option>
+                        <option value="Lifestyle" {% if post.category == 'Lifestyle' %}selected{% endif %}>Lifestyle</option>
+                        <option value="Education" {% if post.category == 'Education' %}selected{% endif %}>Education</option>
+                        <option value="Finance" {% if post.category == 'Finance' %}selected{% endif %}>Finance</option>
+                        <option value="Others" {% if post.category == 'Others' %}selected{% endif %}>Others</option>
+                    </select>
+
+                    <label for="image">Image</label>
+                    <input type="file" id="image" name="image">
+                    <img src="{{ url_for('static', filename='post_images/' + post.image_file) }}" alt="Post Image" class="post-image-preview">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="modal-save">Save Changes</button>
+                    <button type="button" class="modal-cancel" onclick="closeModal({{ post.id }})">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+
+
+    <script>
+        function openModal(postId) {
+            document.getElementById("editModal-" + postId).style.display = "block";
+        }
+
+        function closeModal(postId) {
+            document.getElementById("editModal-" + postId).style.display = "none";
+        }
+
+        function openPreviewModal(postId) {
+            document.getElementById("previewModal-" + postId).style.display = "block";
+        }
+
+        function closePreviewModal(postId) {
+            document.getElementById("previewModal-" + postId).style.display = "none";
+        }   
+    </script>
+
+    <!-- JavaScript to toggle side panel visibility -->
+    <script>
+        document.getElementById("menu-button").addEventListener("click", function() {
+            var sidePanel = document.getElementById("side-panel");
+            if (sidePanel.style.width === "250px") {
+                sidePanel.style.width = "0"; // Close the side panel
+            } else {
+                sidePanel.style.width = "250px"; // Open the panel
+            }
+        });
+
+        // Optionally close the side panel if clicking outside
+        window.addEventListener("click", function(event) {
+            var sidePanel = document.getElementById("side-panel");
+            if (event.target !== document.getElementById("menu-button") && event.target !== sidePanel && !sidePanel.contains(event.target)) {
+                sidePanel.style.width = "0"; // Close if click outside the panel
+            }
+        });
+    </script>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCategoryModal()">&times;</span>
+            <h3 id="categoryTitle"></h3>
+            <div id="categoryPosts"></div>
+            <div class="modal-footer">
+                <button type="button" class="modal-close-btn" onclick="closeCategoryModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCategoryModal(category) {
+            // Set the modal title
+            document.getElementById('categoryTitle').innerText = category + " Posts";
+    
+            // Open the modal
+            document.getElementById('categoryModal').style.display = 'block';
+    
+            // Fetch posts via AJAX
+            fetch('/category/' + category)
+                .then(response => response.json())
+                .then(data => {
+                    let postsContainer = document.getElementById('categoryPosts');
+                    postsContainer.innerHTML = '';  // Clear previous posts
+    
+                    // Check if there are posts
+                    if (data.length === 0) {
+                        postsContainer.innerHTML = '<p>No posts available in this category.</p>';
+                    } else {
+                        // Loop through the posts and add them to the modal
+                        data.forEach(post => {
+                            postsContainer.innerHTML += `
+                                <div class="post">
+                                    <h4>${post.title}</h4>
+                                    <p>${post.content.substring(0, 100)}...</p>
+                                    <small>by ${post.author} on ${post.date_posted}</small>
+                                    <hr>
+                                </div>`;
+                        });
+                    }
+                })
+                .catch(error => console.error('Error fetching posts:', error));
+        }
+    
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+        }
+    </script>    
+    
+    
+</body>
+
+</html>
